@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shivansh Khare - Backend Engineer</title>
+    
+    <!-- Preload critical fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Load Three.js script -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
@@ -1123,10 +1129,45 @@
             100% { transform: rotate(360deg); }
         }
 
-        /* Smooth scroll behavior */
+        /* Smooth scroll behavior and performance optimizations */
         html {
             scroll-behavior: smooth;
             overflow-x: hidden;
+        }
+        
+        /* Performance optimizations */
+        .skill-item, .project-card, .achievement-card, .education-item {
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            will-change: transform;
+        }
+        
+        .fade-in {
+            will-change: opacity, transform;
+        }
+        
+        .fade-in.visible {
+            will-change: auto;
+        }
+        
+        /* Optimize image rendering */
+        img {
+            image-rendering: auto;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+        }
+        
+        /* Reduce motion for users who prefer it */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            html {
+                scroll-behavior: auto;
+            }
         }
         
         .hero {
@@ -1479,49 +1520,49 @@
                 <div class="skills-list">
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy">
                         </div>
                         <div class="skill-name">Node.js</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" loading="lazy">
                         </div>
                         <div class="skill-name">MongoDB</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" alt="Redis">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" alt="Redis" loading="lazy">
                         </div>
                         <div class="skill-name">Redis</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://www.rabbitmq.com/assets/files/rabbitmq-logo-e91cacd38fcef5219149bc5cfa10b384.svg" alt="RabbitMQ">
+                            <img src="https://www.rabbitmq.com/assets/files/rabbitmq-logo-e91cacd38fcef5219149bc5cfa10b384.svg" alt="RabbitMQ" loading="lazy">
                         </div>
                         <div class="skill-name">RabbitMQ</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/elasticsearch/elasticsearch-original.svg" alt="ElasticSearch">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/elasticsearch/elasticsearch-original.svg" alt="ElasticSearch" loading="lazy">
                         </div>
                         <div class="skill-name">ElasticSearch</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://i1.wp.com/www.ux-republic.com/wp-content/uploads/2018/03/socket.png?fit=375%2C375&ssl=1" alt="Socket.io">
+                            <img src="https://i1.wp.com/www.ux-republic.com/wp-content/uploads/2018/03/socket.png?fit=375%2C375&ssl=1" alt="Socket.io" loading="lazy">
                         </div>
                         <div class="skill-name">Socket.io</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" loading="lazy">
                         </div>
                         <div class="skill-name">Python</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" loading="lazy">
                         </div>
                         <div class="skill-name">C++</div>
                     </div>
@@ -1533,49 +1574,49 @@
                 <div class="skills-list">
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" alt="GCP">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" alt="GCP" loading="lazy">
                         </div>
                         <div class="skill-name">GCP</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="AWS">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="AWS" loading="lazy">
                         </div>
                         <div class="skill-name">AWS</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="Azure">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="Azure" loading="lazy">
                         </div>
                         <div class="skill-name">Azure</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" alt="Kubernetes">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" alt="Kubernetes" loading="lazy">
                         </div>
                         <div class="skill-name">Kubernetes</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" loading="lazy">
                         </div>
                         <div class="skill-name">Docker</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://www.myqnap.org/wp-content/uploads/nginx-3628948-3030173-1.png" alt="Nginx">
+                            <img src="https://www.myqnap.org/wp-content/uploads/nginx-3628948-3030173-1.png" alt="Nginx" loading="lazy">
                         </div>
                         <div class="skill-name">Nginx</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux" loading="lazy">
                         </div>
                         <div class="skill-name">Linux</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="Firebase">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="Firebase" loading="lazy">
                         </div>
                         <div class="skill-name">Firebase</div>
                     </div>
@@ -1587,31 +1628,31 @@
                 <div class="skills-list">
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn-icons-png.freepik.com/512/9390/9390695.png" alt="Microservices">
+                            <img src="https://cdn-icons-png.freepik.com/512/9390/9390695.png" alt="Microservices" loading="lazy">
                         </div>
                         <div class="skill-name">Microservices</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/consul/consul-original.svg" alt="Distributed Systems">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/consul/consul-original.svg" alt="Distributed Systems" loading="lazy">
                         </div>
                         <div class="skill-name">Distributed Systems</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn-icons-png.freepik.com/256/2452/2452663.png?semt=ais_white_label" alt="System Design">
+                            <img src="https://cdn-icons-png.freepik.com/256/2452/2452663.png?semt=ais_white_label" alt="System Design" loading="lazy">
                         </div>
                         <div class="skill-name">System Design</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="Database Modeling">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="Database Modeling" loading="lazy">
                         </div>
                         <div class="skill-name">Database Modeling</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg" alt="Technical Architecture">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg" alt="Technical Architecture" loading="lazy">
                         </div>
                         <div class="skill-name">Technical Architecture</div>
                     </div>
@@ -1623,31 +1664,31 @@
                 <div class="skills-list">
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="Flutter">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="Flutter" loading="lazy">
                         </div>
                         <div class="skill-name">Flutter</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://companieslogo.com/img/orig/API-196c7b3d.png?t=1720244490" alt="Agora SDK">
+                            <img src="https://companieslogo.com/img/orig/API-196c7b3d.png?t=1720244490" alt="Agora SDK" loading="lazy">
                         </div>
                         <div class="skill-name">Agora SDK</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://www.keycloak.org/resources/images/icon.svg" alt="Keycloak">
+                            <img src="https://www.keycloak.org/resources/images/icon.svg" alt="Keycloak" loading="lazy">
                         </div>
                         <div class="skill-name">Keycloak</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://static.vecteezy.com/system/resources/previews/049/116/753/non_2x/phonepe-app-icon-transparent-background-free-png.png" alt="PhonePe API">
+                            <img src="https://static.vecteezy.com/system/resources/previews/049/116/753/non_2x/phonepe-app-icon-transparent-background-free-png.png" alt="PhonePe API" loading="lazy">
                         </div>
                         <div class="skill-name">PhonePe API</div>
                     </div>
                     <div class="skill-item">
                         <div class="skill-logo">
-                            <img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/google-map-icon.png" alt="Google Maps">
+                            <img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/google-map-icon.png" alt="Google Maps" loading="lazy">
                         </div>
                         <div class="skill-name">Google Maps</div>
                     </div>
@@ -1901,7 +1942,7 @@
         <div class="achievements-grid">
             <div class="achievement-card fade-in">
                 <div class="achievement-icon">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/leetcode/leetcode-original.svg" alt="LeetCode">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/leetcode/leetcode-original.svg" alt="LeetCode" loading="lazy">
                 </div>
                 <div class="achievement-content">
                     <h3 class="achievement-title">LeetCode Problem Solver</h3>
@@ -1918,7 +1959,7 @@
 
             <div class="achievement-card fade-in">
                 <div class="achievement-icon">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" alt="Google Cloud">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" alt="Google Cloud" loading="lazy">
                 </div>
                 <div class="achievement-content">
                     <h3 class="achievement-title">Google Cloud Ready Facilitator</h3>
@@ -2056,13 +2097,15 @@
             observer.observe(section);
         });
 
-        // Scroll animations
+        // Enhanced scroll animations with performance optimization
         const fadeElements = document.querySelectorAll('.fade-in');
 
         const fadeObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
+                    // Unobserve after animation to improve performance
+                    fadeObserver.unobserve(entry.target);
                 }
             });
         }, {
@@ -2070,8 +2113,30 @@
             rootMargin: '0px 0px -50px 0px'
         });
 
+        // Lazy load images when they come into view
+        const imageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    if (img.dataset.src) {
+                        img.src = img.dataset.src;
+                        img.removeAttribute('data-src');
+                    }
+                    imageObserver.unobserve(img);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '100px 0px'
+        });
+
         fadeElements.forEach(element => {
             fadeObserver.observe(element);
+        });
+
+        // Observe all lazy loading images
+        document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+            imageObserver.observe(img);
         });
 
         // Navbar background on scroll
@@ -2143,63 +2208,104 @@
             });
         }
 
-        // Trigger stats animation when hero section is visible
-        const heroObserver = new IntersectionObserver((entries) => {
+        // Trigger stats animation when hero stats are visible (more precise)
+        const statsObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    setTimeout(animateStats, 1000);
-                    heroObserver.unobserve(entry.target);
+                    setTimeout(animateStats, 500);
+                    statsObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.5 });
+        }, { 
+            threshold: 0.3,
+            rootMargin: '0px 0px -100px 0px'
+        });
 
-        const heroSection = document.querySelector('#hero');
-        heroObserver.observe(heroSection);
+        const heroStats = document.querySelector('.hero-stats');
+        if (heroStats) {
+            statsObserver.observe(heroStats);
+        }
 
         // Window resize handler
         window.addEventListener('resize', () => {
             // Recalculate any position-dependent calculations if needed
         });
 
-        // Loading screen with percentage
+        // Loading screen with percentage - start immediately
         let loadingProgress = 0;
         const loadingPercentage = document.getElementById('loadingPercentage');
         const loadingProgressBar = document.getElementById('loadingProgress');
         
         function updateLoadingProgress() {
-            if (loadingProgress < 100) {
-                loadingProgress += Math.random() * 3 + 1; // Random increment between 1-4
-                if (loadingProgress > 100) loadingProgress = 100;
-                
-                loadingPercentage.textContent = Math.floor(loadingProgress) + '%';
-                loadingProgressBar.style.width = loadingProgress + '%';
-                
-                setTimeout(updateLoadingProgress, 50);
-            } else {
-                // Loading complete
-                setTimeout(() => {
-                    const loading = document.getElementById('loading');
-                    loading.style.opacity = '0';
+            try {
+                if (loadingProgress < 100) {
+                    loadingProgress += Math.random() * 4 + 2; // Faster increment between 2-6
+                    if (loadingProgress > 100) loadingProgress = 100;
                     
+                    if (loadingPercentage) {
+                        loadingPercentage.textContent = Math.floor(loadingProgress) + '%';
+                    }
+                    if (loadingProgressBar) {
+                        loadingProgressBar.style.width = loadingProgress + '%';
+                    }
+                    
+                    setTimeout(updateLoadingProgress, 30); // Faster updates
+                } else {
+                    // Loading complete
                     setTimeout(() => {
-                        loading.remove();
-                        
-                        // Trigger initial animations
-                        const heroElements = document.querySelectorAll('#hero .fade-in');
-                        heroElements.forEach((el, index) => {
+                        const loading = document.getElementById('loading');
+                        if (loading) {
+                            loading.style.opacity = '0';
+                            
                             setTimeout(() => {
-                                el.classList.add('visible');
-                            }, index * 200);
-                        });
-                    }, 500);
-                }, 300);
+                                loading.remove();
+                                
+                                // Trigger initial animations
+                                const heroElements = document.querySelectorAll('#hero .fade-in');
+                                heroElements.forEach((el, index) => {
+                                    setTimeout(() => {
+                                        el.classList.add('visible');
+                                    }, index * 200);
+                                });
+                            }, 500);
+                        }
+                    }, 300);
+                }
+            } catch (error) {
+                console.error('Loading progress error:', error);
+                // Fallback - just hide loading screen
+                const loading = document.getElementById('loading');
+                if (loading) {
+                    loading.style.opacity = '0';
+                    setTimeout(() => loading.remove(), 500);
+                }
             }
         }
 
-        window.addEventListener('load', () => {
-            // Start loading progress after a brief delay
-            setTimeout(updateLoadingProgress, 300);
+        // Start loading animation immediately
+        setTimeout(() => {
+            updateLoadingProgress();
+        }, 100);
+
+        // Start loading progress immediately when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(updateLoadingProgress, 100);
         });
+        
+        // Fallback for window load event
+        window.addEventListener('load', () => {
+            // If loading hasn't started yet, start it now
+            if (loadingProgress === 0) {
+                setTimeout(updateLoadingProgress, 100);
+            }
+        });
+        
+        // Emergency fallback - start loading after 1 second regardless
+        setTimeout(() => {
+            if (loadingProgress === 0) {
+                updateLoadingProgress();
+            }
+        }, 1000);
 
         // Dark/light mode detection and handling
         if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -2280,16 +2386,39 @@
             // Add any touch-based interactions if needed
         });
 
-        // Preload critical resources
-        const preloadLink = document.createElement('link');
-        preloadLink.rel = 'preload';
-        preloadLink.as = 'font';
-        preloadLink.type = 'font/woff2';
-        preloadLink.crossOrigin = 'anonymous';
-        document.head.appendChild(preloadLink);
+        // Preload critical resources and optimize performance
+        function preloadCriticalResources() {
+            // Preload key images that are above the fold
+            const criticalImages = [
+                'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
+                'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg'
+            ];
+            
+            criticalImages.forEach(src => {
+                const link = document.createElement('link');
+                link.rel = 'preload';
+                link.as = 'image';
+                link.href = src;
+                document.head.appendChild(link);
+            });
+        }
 
-        // Add background animation
+        // Call preload function
+        preloadCriticalResources();
+
+        // Add background animation with lazy loading
+        let backgroundAnimationInitialized = false;
+        
         function initBackgroundAnimation() {
+            if (backgroundAnimationInitialized) return;
+            backgroundAnimationInitialized = true;
+            
+            // Check if Three.js is available
+            if (typeof THREE === 'undefined') {
+                console.warn('Three.js not loaded, skipping background animation');
+                return;
+            }
+            
             const scene = new THREE.Scene();
             const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
             const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
@@ -2377,8 +2506,12 @@
             });
         }
 
-        // Add animated code editor to hero section
+        // Add animated code editor to hero section with lazy loading
+        let codeEditorInitialized = false;
+        
         function initCodeEditor() {
+            if (codeEditorInitialized) return;
+            codeEditorInitialized = true;
             const heroSection = document.querySelector('#hero');
             const editorContainer = document.createElement('div');
             editorContainer.style.position = 'absolute';
@@ -2641,14 +2774,51 @@
             setTimeout(() => typeCode(), 2000);
         }
 
-        // Initialize both background animation and code editor after page load
-        setTimeout(() => {
-            initBackgroundAnimation();
-            // Only initialize code editor on desktop for better performance
-            if (window.innerWidth > 768) {
-                initCodeEditor();
+        // Initialize heavy components with lazy loading using intersection observer
+        function initHeavyComponents() {
+            const heroObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Initialize background animation when hero section is visible
+                        setTimeout(() => {
+                            initBackgroundAnimation();
+                        }, 500);
+                        
+                        // Only initialize code editor on desktop for better performance
+                        if (window.innerWidth > 768) {
+                            setTimeout(() => {
+                                initCodeEditor();
+                            }, 1000);
+                        }
+                        
+                        heroObserver.unobserve(entry.target);
+                    }
+                });
+            }, { 
+                threshold: 0.1,
+                rootMargin: '100px 0px'
+            });
+
+            const heroSection = document.querySelector('#hero');
+            if (heroSection) {
+                heroObserver.observe(heroSection);
             }
-        }, 2000);
+        }
+
+        // Initialize after page load with requestIdleCallback for better performance
+        function initWhenIdle() {
+            if ('requestIdleCallback' in window) {
+                requestIdleCallback(() => {
+                    initHeavyComponents();
+                }, { timeout: 2000 });
+            } else {
+                setTimeout(initHeavyComponents, 1000);
+            }
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(initWhenIdle, 500);
+        });
 
         // Remove problematic parallax effect that causes transform conflicts
 
